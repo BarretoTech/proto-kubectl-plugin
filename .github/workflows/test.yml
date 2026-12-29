@@ -9,6 +9,12 @@ on:
 permissions:
   contents: read
 
+# proto and moon still ask ghcr.io/moonrepo for their own plugins, which refuses
+# everyone since the project became Titon (https://moonrepo.dev/blog/titon).
+env:
+  PROTO_BUILTIN_REGISTRY_NAMESPACE: titon
+  MOON_BUILTIN_REGISTRY_NAMESPACE: titon
+
 jobs:
   install:
     name: Install (${{ matrix.runner }})
@@ -22,7 +28,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0
+      - uses: titon/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0
         with:
           proto-version: "0.63.2"
           cache: false
